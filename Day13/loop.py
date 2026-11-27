@@ -14,7 +14,7 @@ async def run_agent_loop(
     execute_action,
     format_answer,
     tools,
-    client
+    tool_registry    
 ):
 
     state = create_state(user_request)
@@ -27,35 +27,31 @@ async def run_agent_loop(
 
         print("Planner Selected:", action)
 
-        if action == "FINISH":
+        if action["tool"] == "FINISH":
 
             answer = format_answer(state)
-
             finish(state, answer)
-
             break
 # We execute that action.
 
         observation = await execute_action(
             action,
-            client
+            tool_registry
         )
-# We add that action in state
 
+# We add that action in state
         add_action(
             state,
             action
         )
-#    	We remember what happened.
 
+#    	We remember what happened.
         record_observation(
             state,
             action,
             observation
         )
 #	We move to the next iteration.
-     
-
         next_step(state)
 
     return state

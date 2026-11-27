@@ -1,7 +1,7 @@
 from mcp_manager import run_tool
 
 
-async def execute_action(action, state, tool_registry):
+async def execute_action(action, tool_registry):
     tool_name = action["tool"]
     arguments = action.get(
         "arguments",
