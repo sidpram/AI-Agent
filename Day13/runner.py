@@ -12,6 +12,10 @@ from planner import planner
 from executor import execute_action
 from loop import run_agent_loop
 
+servers = [
+    "time-mcp-server/server.py",
+    "weather-mcp-server/server.py"    
+]
 
 load_dotenv()
 
@@ -57,51 +61,42 @@ Do not mention tools.
 
 
 async def main():
+    clients, tool_registry = (
+    await create_tool_registry(
+        servers
+    )
+    )
 
-    servers = [
-        "time-mcp-server/server.py",
-        "weather-mcp-server/server.py"
+    tools = [
+    entry["tool"]
+    for entry in tool_registry.values()
     ]
-    clients, tool_registry = await create_tool_registry(servers)
-
-    try:
-        print()
-        print("Available Tools")
-        print("----------------")
-
-        
-
-        tools = [
-        entry["tool"]
-        for entry in tool_registry.values()
-        ]
 
 
-        print()
-        print("Available Tools")
-        print("----------------")
+    print()
+    print("Available Tools")
+    print("----------------")
 
-        for tool in tools:
-            print(tool.name)
+    for tool in tools:
+        print(tool.name)
+
+    user_request = input("\nUser : ")
+
+    state = await run_agent_loop(
+    user_request,
+    planner,
+    execute_action,
+    format_answer,
+    tools,
+    tool_registry
+    )
 
 
-        user_request = input("\nUser : ")
+    print()
+    print("Final Answer:")
+    print(state["final_answer"])
 
-        state = await run_agent_loop(
-            user_request,
-            planner,
-            execute_action,
-            format_answer,
-            tools,
-            tool_registry
-        )
-
-        print()
-        print("Final Answer:")
-        print(state["final_answer"])
-
-    finally:
-        await close_servers(clients)
+    await close_servers(clients)
 
 
 if __name__ == "__main__":

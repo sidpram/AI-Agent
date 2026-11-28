@@ -38,9 +38,8 @@ async def execute_tool(
     if arguments is None:
         arguments = {}
 
-    result = await client.call_tool(
+    return await client.call_tool(
         tool_name,
         arguments
     )
 
-    return result
