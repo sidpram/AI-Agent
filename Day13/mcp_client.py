@@ -5,7 +5,7 @@ from pathlib import Path
 async def connect(server):
     """Connect to the MCP Server."""
 
-    client = Client(Path(server)) 
+    client = Client(server) 
     await client.__aenter__()
     print(f"Connected to MCP {server}.")
 
