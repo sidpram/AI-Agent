@@ -11,7 +11,7 @@ def main():
         "\nEnter your task: "
     )
 
-    result = run_manager(
+    state = run_manager(
         task
     )
 
@@ -20,7 +20,7 @@ def main():
     print("=" * 50)
 
     print(
-        result["research"]
+        state["research"]
     )
 
     print("\n" + "=" * 50)
@@ -28,7 +28,7 @@ def main():
     print("=" * 50)
 
     print(
-        result["code"]
+        state["code"]
     )
 
     print("\n" + "=" * 50)
@@ -36,7 +36,7 @@ def main():
     print("=" * 50)
 
     print(
-        result["review"]
+        state["review"]
     )
 
 
