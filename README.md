@@ -49,3 +49,5 @@ pip install chromadb
 
 ### Day 13
 pip install requests
+
+### Day 14
