@@ -14,14 +14,15 @@ client = OpenAI(
 
 def write_code(
     task,
-    research
+    research,
+    feedback=""
 ):
 
     prompt = f"""
 You are a Coding Agent.
 
-Write Python code based on the task
-and research.
+Write or revise code based on
+the task and research.
 
 Task:
 {task}
@@ -29,10 +30,16 @@ Task:
 Research:
 {research}
 
+Previous Reviewer Feedback:
+{feedback}
+
+If reviewer feedback is provided,
+correct the identified problems.
+
 Return:
 
 1. Short explanation
-2. Complete Python code
+2. Complete code for the language metioned in the task
 """
 
     response = client.chat.completions.create(
@@ -46,3 +53,5 @@ Return:
     )
 
     return response.choices[0].message.content
+
+
